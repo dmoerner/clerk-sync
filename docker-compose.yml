@@ -1,0 +1,18 @@
+# A throwaway Postgres for the test suite. Nothing is persisted: `docker compose down` removes it.
+name: clerk-sync-test
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: clerk_sync
+      POSTGRES_PASSWORD: clerk_sync
+      POSTGRES_DB: clerk_sync_test
+    ports:
+      - "127.0.0.1:5455:5432"
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U clerk_sync -d clerk_sync_test"]
+      interval: 1s
+      timeout: 3s
+      retries: 30
